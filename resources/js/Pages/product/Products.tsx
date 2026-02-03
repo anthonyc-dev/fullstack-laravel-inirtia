@@ -269,7 +269,7 @@ const Products = () => {
                     </Card>
 
                     {/* Pagination and info */}
-                    <div className="flex justify-between items-center gap-2 px-4 py-3 border-t w-full">
+                    <div className="flex justify-between items-center gap-2 py-3 border-t w-full">
                         <div className="text-sm text-gray-600">
                             Showing <span className='text-black'>{endIdx}</span> from {total}
                         </div>
