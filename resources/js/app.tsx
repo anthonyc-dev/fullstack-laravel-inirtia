@@ -1,0 +1,33 @@
+import '../css/app.css';
+import './bootstrap';
+
+import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import { createRoot } from 'react-dom/client';
+
+declare global {
+    interface ImportMeta {
+        readonly env: {
+            VITE_APP_NAME?: string;
+        };
+        glob: (pattern: string) => Record<string, () => Promise<unknown>>;
+    }
+}
+
+const appName: string = import.meta.env.VITE_APP_NAME || 'Store';
+
+createInertiaApp({
+    title: (title: string) => `${title} - ${appName}`,
+    resolve: (name: string) =>
+        resolvePageComponent(
+            `./Pages/${name}.tsx`,
+            import.meta.glob('./Pages/**/*.tsx')
+        ),
+    setup({ el, App, props }: { el: HTMLElement; App: React.ComponentType<any>; props: any }) {
+        const root = createRoot(el);
+        root.render(<App {...props} />);
+    },
+    progress: {
+        color: '#6366F1',
+    },
+});
