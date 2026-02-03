@@ -225,7 +225,7 @@ const Products = () => {
                                                     </div>
                                                 </div>
                                             </TableCell>
-                                            <TableCell className="px-4 py-2"><span className='text-gray-500'>$</span>{item.price}</TableCell>
+                                            <TableCell className="px-4 py-2 font-semibold"><span className='text-gray-500'>$</span>{item.price}</TableCell>
                                             <TableCell className="px-4 py-2">
                                                 <div className='flex flex-col'>
                                                     <p className='font-semibold'>
